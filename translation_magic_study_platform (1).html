@@ -1,0 +1,1345 @@
+<h2 class="sr-only">Translation Magic Study Platform — Enhanced with Boss Battle, Translation Material, and More</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ac:#7F77DD;--ac2:#534AB7;--tl:#1D9E75;--am:#BA7517;--co:#D85A30;--pk:#D4537E;
+  --r:var(--border-radius-lg);
+  --boss-glow: 0 0 20px rgba(127,119,221,0.4);
+  --gold:#F5C842;--gold2:#C99A10;
+}
+body{font-family:var(--font-sans)}
+.app{padding:1rem 0}
+.hero{text-align:center;padding:1.5rem 1rem 1rem;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1rem}
+.hero h1{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.hero p{font-size:13px;color:var(--color-text-secondary)}
+.pill-nav{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 1rem;justify-content:center}
+.pn{border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);border-radius:100px;padding:6px 16px;font-size:13px;cursor:pointer;transition:all 0.15s;font-family:var(--font-sans)}
+.pn:hover{border-color:var(--ac);color:var(--ac)}
+.pn.on{background:#EEEDFE;border-color:#534AB7;color:#3C3489}
+.screen{display:none}.screen.on{display:block}
+
+/* ── STORY ── */
+.story-grid{display:grid;gap:10px}
+.story-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--r);padding:1rem 1.25rem;cursor:pointer;transition:border-color 0.15s}
+.story-card:hover{border-color:var(--ac)}
+.story-card.open{border-color:var(--ac);border-width:1px}
+.sc-top{display:flex;align-items:center;gap:10px}
+.sc-icon{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sc-word{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.sc-ar{font-size:14px;color:var(--color-text-secondary);direction:rtl}
+.sc-story{display:none;margin-top:12px;padding-top:12px;border-top:0.5px solid var(--color-border-tertiary)}
+.story-card.open .sc-story{display:block}
+.story-text{font-size:13px;color:var(--color-text-secondary);line-height:1.65;margin-bottom:8px}
+.anchor-badge{display:inline-block;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;border:0.5px solid #AFA9EC}
+.hot-tag{background:#FAECE7;color:#993C1D;font-size:11px;font-weight:500;padding:2px 9px;border-radius:100px;border:0.5px solid #F0997B}
+
+/* ── MATCH ── */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.match-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center;cursor:pointer;font-size:13px;transition:all 0.15s;min-height:54px;display:flex;align-items:center;justify-content:center;line-height:1.4;color:var(--color-text-primary)}
+.match-card:hover{border-color:var(--ac)}
+.match-card.sel{background:#EEEDFE;border-color:#534AB7;color:#3C3489;border-width:1.5px}
+.match-card.ok{background:#E1F5EE;border-color:#0F6E56;color:#085041;pointer-events:none}
+.match-card.bad{background:#FAECE7;border-color:#993C1D;color:#993C1D;animation:shake 0.3s}
+.match-card.ar{direction:rtl;font-size:14px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.match-stats{display:flex;gap:8px;margin-bottom:1rem}
+.mstat{flex:1;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center}
+.mstat-n{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.mstat-l{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.match-mode-row{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.mm-btn{flex:1;min-width:100px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);border-radius:var(--border-radius-md);padding:8px;font-size:12px;cursor:pointer;text-align:center;transition:all 0.15s;font-family:var(--font-sans)}
+.mm-btn:hover,.mm-btn.on{background:#EEEDFE;border-color:#534AB7;color:#3C3489}
+
+/* ══════════════════════════════ BOSS BATTLE — FULL REDESIGN ══════════════════════ */
+.boss-screen-wrap{padding:0 0 1rem}
+.boss-arena{background:linear-gradient(160deg,#1a1040 0%,#0d0720 100%);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.boss-arena::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(127,119,221,0.18) 0%,transparent 70%);pointer-events:none}
+.boss-face-wrap{text-align:center;margin-bottom:6px;position:relative}
+.boss-face{font-size:72px;line-height:1;display:inline-block;transition:transform 0.2s;filter:drop-shadow(0 0 12px rgba(127,119,221,0.6))}
+.boss-name-tag{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#b8b0ff;text-align:center;margin-bottom:8px}
+.boss-level-badge{display:inline-block;background:rgba(127,119,221,0.25);border:0.5px solid #7F77DD;color:#b8b0ff;font-size:10px;font-weight:600;padding:2px 10px;border-radius:100px;letter-spacing:0.08em;margin-bottom:8px}
+.boss-hp-track{background:rgba(255,255,255,0.08);border-radius:100px;height:10px;margin:6px 0;overflow:hidden;border:0.5px solid rgba(255,255,255,0.1)}
+.boss-hp-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#E24B4A,#ff6b6b);transition:width 0.4s;box-shadow:0 0 8px rgba(226,75,74,0.6)}
+.boss-hp-label{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:10px;display:flex;justify-content:space-between}
+.player-zone{background:rgba(255,255,255,0.05);border-radius:var(--border-radius-md);padding:8px 12px;margin-top:4px}
+.player-zone-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.player-zone-label{font-size:11px;color:rgba(255,255,255,0.5);font-weight:500}
+.player-hp-track{background:rgba(255,255,255,0.08);border-radius:100px;height:7px;overflow:hidden;flex:1;margin:0 8px}
+.player-hp-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#1D9E75,#2ce0a0);transition:width 0.4s;box-shadow:0 0 6px rgba(29,158,117,0.5)}
+.combo-display{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.05em;color:#F5C842;background:rgba(245,200,66,0.15);border:0.5px solid rgba(245,200,66,0.4);padding:2px 8px;border-radius:100px}
+.combo-display.hidden{display:none}
+.xp-bar-wrap{margin-top:8px}
+.xp-label{font-size:10px;color:rgba(255,255,255,0.4);display:flex;justify-content:space-between;margin-bottom:3px}
+.xp-track{background:rgba(255,255,255,0.06);border-radius:100px;height:4px;overflow:hidden}
+.xp-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#7F77DD,#b8b0ff);transition:width 0.5s}
+
+/* boss battle area */
+.boss-battle-zone{padding:0}
+.timer-bar{background:var(--color-background-secondary);border-radius:100px;height:5px;margin-bottom:1rem;overflow:hidden}
+.timer-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#7F77DD,#D4537E);transition:width 0.1s linear}
+.battle-q{background:var(--color-background-secondary);border-radius:var(--r);padding:1rem;margin-bottom:1rem;font-size:14px;color:var(--color-text-primary);font-weight:500;text-align:left;line-height:1.5;position:relative}
+.battle-ar{direction:rtl;display:block;font-size:17px;color:var(--color-text-primary);margin-top:4px;font-weight:600}
+.battle-streak-badge{position:absolute;top:8px;right:10px;font-size:10px;font-weight:700;color:#F5C842;background:rgba(245,200,66,0.15);border:0.5px solid rgba(245,200,66,0.5);padding:2px 8px;border-radius:100px;display:none}
+.battle-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.bopt{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:11px;font-size:12px;cursor:pointer;transition:all 0.15s;font-family:var(--font-sans);color:var(--color-text-primary);line-height:1.35}
+.bopt:hover{border-color:var(--ac);background:#EEEDFE;color:#3C3489}
+.bopt.ok{background:#E1F5EE;border-color:#0F6E56;color:#085041}
+.bopt.bad{background:#FAECE7;border-color:#993C1D;color:#993C1D}
+.bopt:disabled{cursor:not-allowed;opacity:0.8}
+/* boss special attack flash */
+.boss-attack-flash{animation:bossAttack 0.5s ease}
+@keyframes bossAttack{0%{background:rgba(226,75,74,0.0)}50%{background:rgba(226,75,74,0.15)}100%{background:rgba(226,75,74,0.0)}}
+/* boss hit flash */
+@keyframes bossHit{0%,100%{filter:drop-shadow(0 0 12px rgba(127,119,221,0.6))}50%{filter:drop-shadow(0 0 20px rgba(226,75,74,0.9)) brightness(1.5)}}
+.boss-hit-anim{animation:bossHit 0.4s ease}
+@keyframes playerHit{0%,100%{background:linear-gradient(90deg,#1D9E75,#2ce0a0)}50%{background:linear-gradient(90deg,#E24B4A,#ff6b6b)}}
+.player-hit-anim{animation:playerHit 0.4s ease}
+/* combo pop */
+@keyframes comboPop{0%{transform:scale(0.7);opacity:0}50%{transform:scale(1.3);opacity:1}100%{transform:scale(1);opacity:1}}
+.combo-pop{animation:comboPop 0.4s ease forwards}
+/* level complete */
+.level-complete-banner{background:linear-gradient(135deg,#1a1040,#0d0720);border:1px solid #7F77DD;border-radius:var(--r);padding:1.5rem;text-align:center;margin-bottom:1rem;position:relative;overflow:hidden}
+.level-complete-banner::after{content:'✨';position:absolute;font-size:80px;opacity:0.06;right:-10px;bottom:-10px}
+.boss-msg{font-size:12px;color:var(--color-text-secondary);text-align:center;min-height:18px;margin-bottom:8px;transition:all 0.2s}
+.boss-msg.ok-msg{color:#1D9E75;font-weight:500}
+.boss-msg.bad-msg{color:#993C1D;font-weight:500}
+.battle-start{text-align:center;padding:2rem 1rem}
+.big-btn{display:inline-block;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);border-radius:100px;padding:10px 28px;font-size:14px;cursor:pointer;font-family:var(--font-sans);transition:all 0.15s;margin:4px}
+.big-btn:hover{border-color:var(--ac);color:var(--ac)}
+.boss-intro{font-size:13px;color:var(--color-text-secondary);margin-bottom:1.5rem;line-height:1.6}
+/* boss mode select cards */
+.boss-mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.boss-mode-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--r);padding:1rem;cursor:pointer;transition:all 0.15s;text-align:center}
+.boss-mode-card:hover{border-color:var(--ac)}
+.boss-mode-card.elite{background:linear-gradient(135deg,rgba(127,119,221,0.1),rgba(212,83,126,0.08));border-color:rgba(127,119,221,0.4)}
+.boss-mode-icon{font-size:32px;margin-bottom:6px}
+.boss-mode-title{font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:3px}
+.boss-mode-desc{font-size:11px;color:var(--color-text-secondary);line-height:1.4}
+.boss-reward-stars{font-size:18px;letter-spacing:2px;margin-top:1rem}
+/* end screen */
+.boss-end-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--r);padding:1.5rem;text-align:center}
+.end-stat-row{display:flex;gap:8px;justify-content:center;margin:1rem 0;flex-wrap:wrap}
+.end-stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 16px;min-width:70px}
+.end-stat-n{font-size:22px;font-weight:600;color:var(--color-text-primary)}
+.end-stat-l{font-size:10px;color:var(--color-text-secondary);margin-top:2px;text-transform:uppercase;letter-spacing:0.06em}
+
+/* ── VISUAL MAP ── */
+.map-section{margin-bottom:1.5rem}
+.map-label{font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:8px}
+.map-chain{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.map-node{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:6px 12px;font-size:12px;color:var(--color-text-primary);border:0.5px solid var(--color-border-tertiary)}
+.map-node.key{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489}
+.map-node.sub{background:#E1F5EE;border-color:#9FE1CB;color:#085041}
+.map-node.warn{background:#FAECE7;border-color:#F0997B;color:#993C1D}
+.map-arrow{color:var(--color-text-secondary);font-size:14px}
+.map-box{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--r);padding:1rem;margin-bottom:10px}
+.map-box-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.map-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.map-en{background:#EEEDFE;color:#3C3489;border-radius:var(--border-radius-md);padding:5px 10px;font-size:12px;border:0.5px solid #AFA9EC}
+.map-ar{background:#E1F5EE;color:#085041;border-radius:var(--border-radius-md);padding:5px 10px;font-size:12px;border:0.5px solid #9FE1CB;direction:rtl}
+.eq{color:var(--color-text-secondary);font-size:12px;align-self:center}
+.rule-block{background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:10px 14px;margin-bottom:8px;font-size:13px;color:var(--color-text-secondary);border-left:2px solid #7F77DD}
+.rule-block strong{color:var(--color-text-primary)}
+
+/* ── RAPID FIRE ── */
+.rf-q{font-size:18px;font-weight:500;color:var(--color-text-primary);text-align:center;margin:1.5rem 0 0.5rem;min-height:60px;display:flex;align-items:center;justify-content:center;direction:rtl}
+.rf-input{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:12px;font-size:16px;font-family:var(--font-sans);margin-bottom:8px;background:var(--color-background-primary);color:var(--color-text-primary);text-align:center}
+.rf-input:focus{outline:none;box-shadow:0 0 0 2px #7F77DD}
+.rf-hint{font-size:12px;color:var(--color-text-secondary);text-align:center;margin-bottom:1rem}
+.rf-result{text-align:center;padding:8px;border-radius:var(--border-radius-md);font-size:13px;margin-bottom:8px;display:none}
+.rf-result.ok{background:#E1F5EE;color:#085041;display:block}
+.rf-result.bad{background:#FAECE7;color:#993C1D;display:block}
+.progress-dots{display:flex;gap:4px;justify-content:center;margin-bottom:1rem;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary)}
+.dot.done-ok{background:#1D9E75}
+.dot.done-bad{background:#E24B4A}
+.screen-title{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.screen-sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem}
+
+/* ══════════════════════════════ TRANSLATION MATERIAL — NEW SCREEN ══════════════════ */
+.tm-section{margin-bottom:1.5rem}
+.tm-section-title{font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.tm-section-title::after{content:'';flex:1;height:0.5px;background:var(--color-border-tertiary)}
+/* phrase cards */
+.phrase-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:8px;position:relative;overflow:hidden}
+.phrase-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px}
+.phrase-card.judicial::before{background:#7F77DD}
+.phrase-card.contract::before{background:#1D9E75}
+.phrase-card.employment::before{background:#D85A30}
+.phrase-card.personal::before{background:#D4537E}
+.pc-en{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.pc-ar{font-size:14px;color:var(--color-text-secondary);direction:rtl;text-align:right;margin-bottom:6px}
+.pc-note{font-size:11px;color:var(--color-text-secondary);line-height:1.55;background:var(--color-background-secondary);padding:7px 10px;border-radius:var(--border-radius-md)}
+.pc-tag{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:100px;margin-bottom:6px;letter-spacing:0.04em}
+.pc-tag.judicial{background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC}
+.pc-tag.contract{background:#E1F5EE;color:#085041;border:0.5px solid #9FE1CB}
+.pc-tag.employment{background:#FAECE7;color:#993C1D;border:0.5px solid #F0997B}
+.pc-tag.personal{background:#FDE8F0;color:#8C1F4A;border:0.5px solid #F0A0C0}
+/* mistake radar */
+.mistake-table{width:100%;border-collapse:collapse;font-size:12px}
+.mistake-table th{text-align:left;font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--color-text-secondary);padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.mistake-table td{padding:8px 8px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;color:var(--color-text-primary)}
+.mistake-table tr:last-child td{border-bottom:none}
+.wrong-cell{color:#993C1D;background:#FAECE7;border-radius:4px;padding:3px 6px;font-size:11px;display:inline-block}
+.right-cell{color:#085041;background:#E1F5EE;border-radius:4px;padding:3px 6px;font-size:11px;display:inline-block;direction:rtl}
+/* false friends */
+.ff-grid{display:grid;gap:8px}
+.ff-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--r);padding:1rem}
+.ff-pair{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.ff-en{background:#FAECE7;color:#993C1D;border-radius:var(--border-radius-md);padding:4px 10px;font-size:12px;font-weight:500;border:0.5px solid #F0997B}
+.ff-vs{font-size:11px;color:var(--color-text-secondary)}
+.ff-ar{background:#E1F5EE;color:#085041;border-radius:var(--border-radius-md);padding:4px 10px;font-size:12px;border:0.5px solid #9FE1CB;direction:rtl}
+.ff-note{font-size:12px;color:var(--color-text-secondary);line-height:1.55}
+/* sentence builder interactive */
+.sb-wrap{background:var(--color-background-secondary);border-radius:var(--r);padding:1rem;margin-bottom:8px}
+.sb-source{font-size:14px;font-weight:500;color:var(--color-text-primary);direction:rtl;text-align:right;margin-bottom:10px;line-height:1.6}
+.sb-tokens{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sb-token{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px 12px;font-size:12px;color:var(--color-text-primary);cursor:pointer;transition:all 0.15s;user-select:none}
+.sb-token:hover{border-color:var(--ac);color:var(--ac)}
+.sb-token.used{opacity:0.35;pointer-events:none}
+.sb-token.placed{background:#EEEDFE;border-color:#534AB7;color:#3C3489;pointer-events:none}
+.sb-drop-area{min-height:44px;border:1px dashed var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;background:var(--color-background-primary)}
+.sb-placed{background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC;border-radius:var(--border-radius-md);padding:5px 10px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.sb-placed .rm{font-size:14px;color:#999;line-height:1}
+.sb-result{font-size:12px;text-align:center;padding:6px 10px;border-radius:var(--border-radius-md);margin-top:4px;display:none}
+.sb-result.ok{background:#E1F5EE;color:#085041;display:block}
+.sb-result.bad{background:#FAECE7;color:#993C1D;display:block}
+/* register radar */
+.reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reg-cell{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--r);padding:12px}
+.reg-title{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:8px}
+.reg-word{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.reg-ar{font-size:12px;color:var(--color-text-secondary);direction:rtl}
+/* collocations */
+.col-list{display:grid;gap:6px}
+.col-item{display:flex;align-items:flex-start;gap:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 12px;font-size:12px}
+.col-phrase{font-weight:500;color:var(--color-text-primary);min-width:120px}
+.col-ar{color:var(--color-text-secondary);direction:rtl;flex:1;text-align:right}
+/* cloze test */
+.cloze-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--r);padding:1rem;margin-bottom:8px}
+.cloze-sentence{font-size:14px;color:var(--color-text-primary);line-height:1.8;margin-bottom:10px;direction:rtl;text-align:right}
+.cloze-blank{display:inline-block;border-bottom:1.5px solid var(--ac);min-width:80px;text-align:center;font-weight:600;color:var(--ac)}
+.cloze-opts-row{display:flex;gap:6px;flex-wrap:wrap}
+.cloze-opt{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:100px;padding:5px 14px;font-size:12px;cursor:pointer;transition:all 0.15s;font-family:var(--font-sans);color:var(--color-text-primary)}
+.cloze-opt:hover{border-color:var(--ac);color:var(--ac)}
+.cloze-opt.ok{background:#E1F5EE;border-color:#0F6E56;color:#085041;pointer-events:none}
+.cloze-opt.bad{background:#FAECE7;border-color:#993C1D;color:#993C1D}
+.cloze-msg{font-size:11px;margin-top:6px;display:none}
+.cloze-msg.ok{color:#085041;display:block}
+.cloze-msg.bad{color:#993C1D;display:block}
+/* word families */
+.wf-block{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--r);padding:1rem;margin-bottom:8px}
+.wf-root{font-size:13px;font-weight:600;color:#3C3489;direction:rtl;text-align:right;margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.wf-row{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.wf-form{background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC;border-radius:var(--border-radius-md);padding:4px 10px;font-size:12px;direction:rtl}
+.wf-meaning{font-size:12px;color:var(--color-text-secondary)}
+
+</style>
+
+<div class="app">
+<div class="hero">
+  <h1>Translation Exam — Magic Study</h1>
+  <p>6 powerful ways to make vocab stick tonight</p>
+</div>
+
+<div class="pill-nav">
+  <button class="pn on" onclick="go('story')"><i class="ti ti-book-2" aria-hidden="true"></i> Memory Stories</button>
+  <button class="pn" onclick="go('match')"><i class="ti ti-puzzle" aria-hidden="true"></i> Match Game</button>
+  <button class="pn" onclick="go('boss')"><i class="ti ti-sword" aria-hidden="true"></i> Boss Battle</button>
+  <button class="pn" onclick="go('map')"><i class="ti ti-map-2" aria-hidden="true"></i> Visual Map</button>
+  <button class="pn" onclick="go('rapid')"><i class="ti ti-bolt" aria-hidden="true"></i> Rapid Fire</button>
+  <button class="pn" onclick="go('material')"><i class="ti ti-language" aria-hidden="true"></i> Translation Material</button>
+</div>
+
+<!-- ══════════════════════ STORY ══════════════════════ -->
+<div id="s-story" class="screen on">
+  <p class="screen-sub" style="margin-bottom:1rem;font-size:13px;color:var(--color-text-secondary)">Each word has a tiny story to burn it into memory. Tap to reveal. <span style="background:#FAECE7;color:#993C1D;font-size:11px;padding:2px 8px;border-radius:100px;border:0.5px solid #F0997B">🔴 = exam priority</span></p>
+  <div class="story-grid" id="story-grid"></div>
+</div>
+
+<!-- ══════════════════════ MATCH ══════════════════════ -->
+<div id="s-match" class="screen">
+  <div class="screen-title">Match the pairs</div>
+  <p class="screen-sub">Tap an English word, then its Arabic match. Clear the board!</p>
+  <div class="match-mode-row">
+    <button class="mm-btn on" onclick="setMatchMode('hot',this)">🔴 Pic words</button>
+    <button class="mm-btn" onclick="setMatchMode('warm',this)">⚖️ Legal terms</button>
+    <button class="mm-btn" onclick="setMatchMode('all',this)">All mixed</button>
+  </div>
+  <div class="match-stats">
+    <div class="mstat"><div class="mstat-n" id="m-correct">0</div><div class="mstat-l">Matched</div></div>
+    <div class="mstat"><div class="mstat-n" id="m-wrong">0</div><div class="mstat-l">Mistakes</div></div>
+    <div class="mstat"><div class="mstat-n" id="m-left">8</div><div class="mstat-l">Left</div></div>
+  </div>
+  <div class="match-grid" id="match-grid"></div>
+  <button class="big-btn" onclick="buildMatch(currentMatchMode)" style="width:100%"><i class="ti ti-refresh" aria-hidden="true"></i> New round</button>
+</div>
+
+<!-- ══════════════════════ BOSS BATTLE ══════════════════════ -->
+<div id="s-boss" class="screen boss-screen-wrap">
+
+  <!-- START SCREEN -->
+  <div id="boss-start">
+    <div style="text-align:center;padding:1.5rem 1rem 1rem">
+      <div style="font-size:64px;margin-bottom:8px;filter:drop-shadow(0 0 16px rgba(127,119,221,0.5))">👾</div>
+      <div class="screen-title">Boss Battle</div>
+      <p class="boss-intro">Answer before the timer runs out. Build combos for bonus damage. Survive all levels to claim victory!</p>
+    </div>
+    <div class="boss-mode-cards">
+      <div class="boss-mode-card elite" onclick="startBoss('hot')">
+        <div class="boss-mode-icon">🔴</div>
+        <div class="boss-mode-title">Pics Boss</div>
+        <div class="boss-mode-desc">Exam priority words only. Harder, faster timer.</div>
+        <div class="boss-reward-stars">⭐⭐⭐</div>
+      </div>
+      <div class="boss-mode-card" onclick="startBoss('all')">
+        <div class="boss-mode-icon">⚔️</div>
+        <div class="boss-mode-title">Mixed Boss</div>
+        <div class="boss-mode-desc">All vocabulary. Balanced challenge.</div>
+        <div class="boss-reward-stars">⭐⭐</div>
+      </div>
+      <div class="boss-mode-card" onclick="startBoss('warm')">
+        <div class="boss-mode-icon">⚖️</div>
+        <div class="boss-mode-title">Legal Boss</div>
+        <div class="boss-mode-desc">Legal terminology focus. Perfect for contracts.</div>
+        <div class="boss-reward-stars">⭐⭐</div>
+      </div>
+      <div class="boss-mode-card elite" onclick="startBoss('elite')">
+        <div class="boss-mode-icon">💀</div>
+        <div class="boss-mode-title">Elite Mode</div>
+        <div class="boss-mode-desc">5 sec timer. No hints. True mastery only.</div>
+        <div class="boss-reward-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--r);padding:12px;font-size:12px;color:var(--color-text-secondary);line-height:1.7">
+      💡 <strong style="color:var(--color-text-primary)">Combo system:</strong> Answer 3 in a row correctly → COMBO bonus (double damage to boss)<br>
+      ⚡ <strong style="color:var(--color-text-primary)">Speed bonus:</strong> Answer in the first 3 seconds for extra damage<br>
+      ❤️ <strong style="color:var(--color-text-primary)">Player HP:</strong> 5 hearts — wrong answers cost a heart
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="boss-game" style="display:none">
+    <!-- arena / boss status -->
+    <div class="boss-arena">
+      <div class="boss-face-wrap">
+        <div class="boss-face" id="boss-face">👾</div>
+      </div>
+      <div class="boss-name-tag" id="boss-name">BOSS LEVEL 1</div>
+      <div style="text-align:center;margin-bottom:6px">
+        <span class="boss-level-badge" id="boss-level-badge">LEVEL 1 / 3</span>
+      </div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.45);margin-bottom:2px;display:flex;justify-content:space-between"><span>Boss HP</span><span id="boss-hp-label">10 / 10</span></div>
+      <div class="boss-hp-track"><div class="boss-hp-fill" id="boss-hp" style="width:100%"></div></div>
+      <div class="player-zone">
+        <div class="player-zone-row">
+          <div class="player-zone-label">❤️ Your HP</div>
+          <div class="player-hp-track"><div class="player-hp-fill" id="player-hp" style="width:100%"></div></div>
+          <span id="player-hp-label" style="font-size:11px;color:rgba(255,255,255,0.5);min-width:30px;text-align:right">5/5</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+          <span class="combo-display hidden" id="combo-display">🔥 COMBO x2</span>
+          <span style="font-size:10px;color:rgba(255,255,255,0.4)" id="score-display">Score: 0</span>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-label"><span>XP</span><span id="xp-label-val">0 / 100</span></div>
+          <div class="xp-track"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- question zone -->
+    <div class="boss-battle-zone">
+      <div class="timer-bar"><div class="timer-fill" id="timer-fill" style="width:100%"></div></div>
+      <div class="battle-q" id="boss-q">
+        <span class="battle-streak-badge" id="streak-badge">🔥 3 streak!</span>
+      </div>
+      <div class="battle-opts" id="boss-opts"></div>
+      <div class="boss-msg" id="boss-msg"></div>
+    </div>
+  </div>
+
+  <!-- LEVEL COMPLETE -->
+  <div id="boss-level-end" style="display:none">
+    <div class="level-complete-banner">
+      <div style="font-size:48px;margin-bottom:8px" id="lvl-emoji">🌟</div>
+      <div class="screen-title" id="lvl-title">Level Complete!</div>
+      <div style="font-size:13px;color:var(--color-text-secondary);margin:6px 0 1rem" id="lvl-msg"></div>
+      <button class="big-btn" onclick="nextBossLevel()" id="lvl-next-btn">Next Level ⚔️</button>
+    </div>
+  </div>
+
+  <!-- FINAL END -->
+  <div id="boss-end" style="display:none">
+    <div class="boss-end-card">
+      <div style="font-size:56px;margin-bottom:8px" id="end-emoji">🎉</div>
+      <div class="screen-title" id="end-title"></div>
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-top:6px" id="end-msg"></div>
+      <div class="end-stat-row" id="end-stats-row"></div>
+      <button class="big-btn" onclick="resetBoss()"><i class="ti ti-refresh" aria-hidden="true"></i> Play again</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ VISUAL MAP ══════════════════════ -->
+<div id="s-map" class="screen">
+  <p class="screen-sub" style="margin-bottom:1rem">See the whole legal system as a connected picture — understand, don't just memorize.</p>
+
+  <div class="map-box">
+    <div class="map-box-title"><i class="ti ti-building-bank" aria-hidden="true"></i> Judicial decree chain</div>
+    <div class="map-chain">
+      <div class="map-node key">Court (المحكمة)</div><div class="map-arrow">→</div>
+      <div class="map-node warn">hereby orders (تأمر بموجب هذا)</div><div class="map-arrow">→</div>
+      <div class="map-node">Defendant (المدعى عليه)</div><div class="map-arrow">→</div>
+      <div class="map-node sub">pay (يدفع)</div><div class="map-arrow">→</div>
+      <div class="map-node">Plaintiff (المدعي)</div>
+    </div>
+    <div class="map-chain" style="margin-top:4px">
+      <div class="map-node">Compensation (تعويض)</div><div class="map-arrow">for</div>
+      <div class="map-node warn">Psychological harm (الضرر النفسي)</div>
+    </div>
+  </div>
+
+  <div class="map-box">
+    <div class="map-box-title"><i class="ti ti-home" aria-hidden="true"></i> Sale contract anatomy</div>
+    <div class="map-chain">
+      <div class="map-node key">First Party — Seller (البائع)</div>
+    </div>
+    <div class="map-chain">
+      <div class="map-node warn">sold + assigned + transferred (باع وأسقط وتنازل)</div><div class="map-arrow">→ MUST be all 3!</div>
+    </div>
+    <div class="map-chain">
+      <div class="map-node key">Second Party — Buyer (المشتري)</div>
+    </div>
+    <div class="map-chain">
+      <div class="map-node sub">All appurtenances (كافة ملحقات العقار)</div><div class="map-arrow">described in</div>
+      <div class="map-node">Preamble (الديباجة)</div>
+    </div>
+  </div>
+
+  <div class="map-box">
+    <div class="map-box-title"><i class="ti ti-heart" aria-hidden="true"></i> Personal status law — what's included</div>
+    <div class="map-chain">
+      <div class="map-node key">Wife (الزوجة)</div><div class="map-arrow">entitled to</div>
+      <div class="map-node warn">Maintenance (النفقة)</div>
+    </div>
+    <div class="map-chain" style="margin-top:4px;flex-wrap:wrap">
+      <div class="map-node sub">Food (الغذاء)</div>
+      <div class="map-node sub">Clothing (الكسوة)</div>
+      <div class="map-node sub">Housing (المسكن)</div>
+      <div class="map-node sub">Medical (التطبيب)</div>
+    </div>
+    <div class="map-chain" style="margin-top:4px">
+      <div class="map-arrow">from</div>
+      <div class="map-node">Valid marriage contract (عقد الزواج الصحيح)</div>
+      <div class="map-arrow">within</div>
+      <div class="map-node">established custom (العرف / القدر المعروف)</div>
+    </div>
+  </div>
+
+  <div class="map-box">
+    <div class="map-box-title"><i class="ti ti-scale" aria-hidden="true"></i> Employment law — termination path</div>
+    <div class="map-chain">
+      <div class="map-node warn">Gross misconduct (سوء سلوك جسيم)</div><div class="map-arrow">or</div>
+      <div class="map-node warn">Breach of confidentiality (إفشاء السرية)</div>
+    </div>
+    <div class="map-chain">
+      <div class="map-arrow">→ employee</div>
+      <div class="map-node key">found guilty (ثبتت إدانته)</div>
+      <div class="map-arrow">→</div>
+      <div class="map-node warn">Termination (إنهاء الخدمة)</div>
+      <div class="map-arrow">→</div>
+      <div class="map-node sub">effective immediately (نافذة فوراً)</div>
+    </div>
+  </div>
+
+  <div class="map-box">
+    <div class="map-box-title"><i class="ti ti-world" aria-hidden="true"></i> Arbitration path</div>
+    <div class="map-chain">
+      <div class="map-node warn">Any dispute (أي نزاع)</div><div class="map-arrow">arising from contract</div>
+    </div>
+    <div class="map-chain">
+      <div class="map-arrow">NOT court →</div>
+      <div class="map-node key">Arbitration (التحكيم)</div>
+      <div class="map-arrow">per rules of</div>
+      <div class="map-node sub">CRCICA (مركز القاهرة)</div>
+    </div>
+    <div class="map-chain">
+      <div class="map-arrow">→</div>
+      <div class="map-node sub">finally settled (الفصل نهائياً)</div>
+    </div>
+  </div>
+
+  <div class="map-section">
+    <div class="map-label">The 3 grammar rules — visual</div>
+    <div class="rule-block"><strong>Rule 1 — Arabic adjective order:</strong> Noun FIRST, then adjective. "The red car" = السيارة الحمراء (car → red)</div>
+    <div class="rule-block"><strong>Rule 2 — Non-human plural:</strong> Tall trees = أشجار طويلة (not طوالة) — non-human things = singular feminine adjective</div>
+    <div class="rule-block"><strong>Rule 3 — English adj order O-SASCOMP:</strong> Opinion → Size → Age → Shape → Color → Origin → Material → Purpose → Noun</div>
+  </div>
+</div>
+
+<!-- ══════════════════════ RAPID FIRE ══════════════════════ -->
+<div id="s-rapid" class="screen">
+  <div class="screen-title">Rapid Fire — type the translation</div>
+  <p class="screen-sub">See the Arabic, type the English. Builds real recall. 10 words per round.</p>
+  <div class="match-mode-row">
+    <button class="mm-btn on" id="rf-mode-hot" onclick="startRapid('hot',this)">🔴 Pics only</button>
+    <button class="mm-btn" id="rf-mode-all" onclick="startRapid('all',this)">All words</button>
+  </div>
+  <div class="progress-dots" id="rf-dots"></div>
+  <div class="rf-q" id="rf-q">—</div>
+  <div style="font-size:11px;color:var(--color-text-secondary);text-align:center;margin-bottom:8px">type the English ↓</div>
+  <input class="rf-input" id="rf-input" type="text" placeholder="type here..." autocomplete="off" onkeydown="rfKey(event)">
+  <div class="rf-result" id="rf-result"></div>
+  <div style="display:flex;gap:8px">
+    <button class="big-btn" style="flex:1" onclick="rfSkip()">Skip</button>
+    <button class="big-btn" style="flex:1" onclick="rfCheck()">Check <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+  </div>
+  <div id="rf-end" style="display:none;text-align:center;padding:2rem">
+    <div style="font-size:40px;margin-bottom:8px" id="rf-end-emoji">🌟</div>
+    <div class="screen-title" id="rf-end-title"></div>
+    <div style="font-size:13px;color:var(--color-text-secondary);margin:8px 0 1.5rem" id="rf-end-msg"></div>
+    <div id="rf-missed-list" style="text-align:left;margin-bottom:1rem"></div>
+    <button class="big-btn" onclick="startRapid(rfCurrentMode,document.getElementById('rf-mode-'+rfCurrentMode))" style="width:100%"><i class="ti ti-refresh" aria-hidden="true"></i> Try again</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ TRANSLATION MATERIAL ══════════════════════════════ -->
+<div id="s-material" class="screen">
+  <div class="screen-title">Translation Material</div>
+  <p class="screen-sub" style="margin-bottom:1.5rem">Key phrases, common mistakes, false friends, sentence builders, and register awareness — all in one place.</p>
+
+  <!-- 1. KEY PHRASES BY DOMAIN -->
+  <div class="tm-section">
+    <div class="tm-section-title"><i class="ti ti-bookmark" aria-hidden="true"></i> Key phrases by domain</div>
+
+    <div class="phrase-card judicial">
+      <span class="pc-tag judicial">Judicial</span>
+      <div class="pc-en">The court hereby orders the defendant to pay the plaintiff the sum of...</div>
+      <div class="pc-ar">تأمر المحكمة بموجب هذا المدعى عليه بأن يدفع للمدعي مبلغ...</div>
+      <div class="pc-note">⚓ <strong>بموجب هذا</strong> = "by force of this [document]" — not just "hereby". The phrase signals an enforceable judicial command, not a request.</div>
+    </div>
+
+    <div class="phrase-card judicial">
+      <span class="pc-tag judicial">Judicial</span>
+      <div class="pc-en">...as compensation for the psychological harm caused to the plaintiff</div>
+      <div class="pc-ar">...كتعويض عن الضرر النفسي الذي لحق بالمدعي</div>
+      <div class="pc-note">⚓ <strong>الذي لحق بـ</strong> = "which befell / was caused to" — a fixed legal Arabic collocation. Don't say أصاب here; لحق sounds more formal.</div>
+    </div>
+
+    <div class="phrase-card contract">
+      <span class="pc-tag contract">Contract</span>
+      <div class="pc-en">The Seller hereby sells, assigns, and transfers to the Buyer...</div>
+      <div class="pc-ar">يبيع البائع بموجب هذا ويسقط ويتنازل للمشتري عن...</div>
+      <div class="pc-note">⚠️ Three verbs are legally required — <strong>باع + أسقط + تنازل</strong>. Dropping any one of them can void the transfer. Think of them as a locked three-word chain.</div>
+    </div>
+
+    <div class="phrase-card contract">
+      <span class="pc-tag contract">Contract</span>
+      <div class="pc-en">...together with all appurtenances and fixtures described in the preamble</div>
+      <div class="pc-ar">...مع كافة ملحقات العقار والتجهيزات المبيّنة في الديباجة</div>
+      <div class="pc-note">⚓ <strong>الديباجة</strong> = preamble (the opening section of a contract listing parties and property). <strong>ملحقات</strong> = appurtenances, i.e., things that "go along with" the property.</div>
+    </div>
+
+    <div class="phrase-card employment">
+      <span class="pc-tag employment">Employment</span>
+      <div class="pc-en">The employee's service shall be terminated effective immediately upon finding of gross misconduct.</div>
+      <div class="pc-ar">يُنهى عقد خدمة الموظف بأثر فوري عند ثبوت سوء السلوك الجسيم.</div>
+      <div class="pc-note">⚓ <strong>بأثر فوري</strong> is equivalent to "effective immediately" in employment Arabic. <strong>ثبوت</strong> = upon proof/finding of — crucial: it implies due process.</div>
+    </div>
+
+    <div class="phrase-card employment">
+      <span class="pc-tag employment">Employment</span>
+      <div class="pc-en">Any breach of confidentiality obligations shall result in immediate termination without notice.</div>
+      <div class="pc-ar">يترتب على أي إفشاء لالتزامات السرية إنهاء فوري للخدمة دون إشعار مسبق.</div>
+      <div class="pc-note">⚓ <strong>إفشاء</strong> = disclosure/breach of secrecy. Root: فشا = to spread/leak out. The noun from the same root: <strong>فاشٍ</strong> = something that has leaked out.</div>
+    </div>
+
+    <div class="phrase-card personal">
+      <span class="pc-tag personal">Personal Status</span>
+      <div class="pc-en">The wife shall be entitled to maintenance including food, clothing, housing, and medical care.</div>
+      <div class="pc-ar">تستحق الزوجة النفقة وتشمل الغذاء والكسوة والمسكن والتطبيب.</div>
+      <div class="pc-note">⚓ The 4 components of <strong>النفقة</strong> are fixed: الغذاء، الكسوة، المسكن، التطبيب. Learn them as a group — they come as a package in court documents.</div>
+    </div>
+  </div>
+
+  <!-- 2. COMMON MISTAKES RADAR -->
+  <div class="tm-section">
+    <div class="tm-section-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Common translation mistakes — don't fall for these</div>
+    <div style="overflow-x:auto">
+    <table class="mistake-table">
+      <thead>
+        <tr>
+          <th>What students write</th>
+          <th>Correct Arabic</th>
+          <th>Why it matters</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="wrong-cell">تبيع وتعطي</span> (sells and gives)</td>
+          <td><span class="right-cell">باع وأسقط وتنازل</span></td>
+          <td style="font-size:11px;color:var(--color-text-secondary)">The contract requires all 3 precise legal verbs</td>
+        </tr>
+        <tr>
+          <td><span class="wrong-cell">يجب / من المفترض</span> (should)</td>
+          <td><span class="right-cell">يلتزم / shall</span></td>
+          <td style="font-size:11px;color:var(--color-text-secondary)">"Shall" in legal English = mandatory obligation, not future</td>
+        </tr>
+        <tr>
+          <td><span class="wrong-cell">أنا الذي يوقع</span></td>
+          <td><span class="right-cell">أنا الموقع أدناه</span></td>
+          <td style="font-size:11px;color:var(--color-text-secondary)">أدناه = "below/at the bottom" — fixed legal formula</td>
+        </tr>
+        <tr>
+          <td><span class="wrong-cell">السلطة القانونية</span></td>
+          <td><span class="right-cell">الولاية القضائية</span></td>
+          <td style="font-size:11px;color:var(--color-text-secondary)">"Jurisdiction" is territorial court power, not just authority</td>
+        </tr>
+        <tr>
+          <td><span class="wrong-cell">ضرر نفسي</span> (no article)</td>
+          <td><span class="right-cell">الضرر النفسي</span></td>
+          <td style="font-size:11px;color:var(--color-text-secondary)">Definite article required in formal legal Arabic references</td>
+        </tr>
+        <tr>
+          <td><span class="wrong-cell">شبه شفافة</span></td>
+          <td><span class="right-cell">شبه شفاف</span></td>
+          <td style="font-size:11px;color:var(--color-text-secondary)">Non-human plural adjectives stay masculine singular</td>
+        </tr>
+        <tr>
+          <td><span class="wrong-cell">تعويضات للزوجة</span></td>
+          <td><span class="right-cell">النفقة</span></td>
+          <td style="font-size:11px;color:var(--color-text-secondary)">Maintenance is a specific legal term — not generic compensation</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- 3. FALSE FRIENDS -->
+  <div class="tm-section">
+    <div class="tm-section-title"><i class="ti ti-ghost" aria-hidden="true"></i> False friends — words that trick you</div>
+    <div class="ff-grid">
+      <div class="ff-card">
+        <div class="ff-pair">
+          <span class="ff-en">Compensation</span>
+          <span class="ff-vs">≠</span>
+          <span class="ff-ar">تعويض</span>
+        </div>
+        <div class="ff-note">Don't confuse with <strong>تأمين</strong> (insurance) or <strong>مكافأة</strong> (reward/bonus). <strong>تعويض</strong> = restoring what was lost, a legal remedy, not a gift.</div>
+      </div>
+      <div class="ff-card">
+        <div class="ff-pair">
+          <span class="ff-en">Jurisdiction</span>
+          <span class="ff-vs">≠</span>
+          <span class="ff-ar">الولاية القضائية</span>
+        </div>
+        <div class="ff-note">Students confuse with <strong>اختصاص</strong> (competence/subject-matter). <strong>ولاية</strong> = territorial authority; <strong>اختصاص</strong> = scope of subject. Both can appear in the same document.</div>
+      </div>
+      <div class="ff-card">
+        <div class="ff-pair">
+          <span class="ff-en">Assigns (verb)</span>
+          <span class="ff-vs">≠</span>
+          <span class="ff-ar">يُعيّن</span>
+        </div>
+        <div class="ff-note">In contracts, "assigns" = <strong>يُسقط / يتنازل</strong> (transfers rights), NOT <strong>يُعيّن</strong> (to appoint a person to a role). Common exam trap.</div>
+      </div>
+      <div class="ff-card">
+        <div class="ff-pair">
+          <span class="ff-en">Normal wear and tear</span>
+          <span class="ff-vs">≠</span>
+          <span class="ff-ar">الضرر</span>
+        </div>
+        <div class="ff-note"><strong>الاستهلاك الطبيعي</strong> = normal depreciation from use (tenant not liable). <strong>الضرر</strong> = damage caused by negligence (tenant IS liable). Huge legal difference.</div>
+      </div>
+      <div class="ff-card">
+        <div class="ff-pair">
+          <span class="ff-en">Shall</span>
+          <span class="ff-vs">≠</span>
+          <span class="ff-ar">سيفعل (future)</span>
+        </div>
+        <div class="ff-note">In legal English, <strong>shall</strong> = mandatory obligation (<strong>يجب / يلتزم</strong>). "Will" = future intention. Using "سيفعل" removes the binding force from a clause.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. SENTENCE BUILDER — INTERACTIVE -->
+  <div class="tm-section">
+    <div class="tm-section-title"><i class="ti ti-puzzle" aria-hidden="true"></i> Sentence builder — arrange the translation</div>
+    <div id="sb-container"></div>
+  </div>
+
+  <!-- 5. REGISTER RADAR -->
+  <div class="tm-section">
+    <div class="tm-section-title"><i class="ti ti-adjustments" aria-hidden="true"></i> Register radar — formal vs everyday Arabic</div>
+    <div class="reg-grid">
+      <div class="reg-cell">
+        <div class="reg-title" style="color:#993C1D">🏛️ Legal / Formal</div>
+        <div style="display:grid;gap:6px">
+          <div><div class="reg-word">يُقرّر المحكمة</div><div class="reg-ar">the court rules</div></div>
+          <div><div class="reg-word">بموجب هذا</div><div class="reg-ar">hereby / by virtue of this</div></div>
+          <div><div class="reg-word">وفقاً لأحكام</div><div class="reg-ar">pursuant to the provisions of</div></div>
+          <div><div class="reg-word">يترتب على ذلك</div><div class="reg-ar">it follows therefrom</div></div>
+          <div><div class="reg-word">إنهاء الخدمة</div><div class="reg-ar">termination of employment</div></div>
+          <div><div class="reg-word">الطرف الأول / الثاني</div><div class="reg-ar">First Party / Second Party</div></div>
+        </div>
+      </div>
+      <div class="reg-cell">
+        <div class="reg-title" style="color:#085041">💬 Everyday Arabic</div>
+        <div style="display:grid;gap:6px">
+          <div><div class="reg-word">القاضي قرر</div><div class="reg-ar">the judge decided</div></div>
+          <div><div class="reg-word">بهذا / بناءً على هذا</div><div class="reg-ar">based on this</div></div>
+          <div><div class="reg-word">حسب قواعد</div><div class="reg-ar">according to the rules of</div></div>
+          <div><div class="reg-word">بسبب هذا</div><div class="reg-ar">because of this</div></div>
+          <div><div class="reg-word">طرده من الشغل</div><div class="reg-ar">fired from work</div></div>
+          <div><div class="reg-word">الشخص الأول / الثاني</div><div class="reg-ar">the first / second person</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px;margin-top:8px;font-size:12px;color:var(--color-text-secondary);border-left:2px solid #7F77DD;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0">
+      💡 In your exam: always choose the <strong>formal register</strong>. When unsure between two Arabic options, pick the one that sounds more like a royal decree.
+    </div>
+  </div>
+
+  <!-- 6. COLLOCATIONS -->
+  <div class="tm-section">
+    <div class="tm-section-title"><i class="ti ti-link" aria-hidden="true"></i> Key collocations — words that live together</div>
+    <div class="col-list">
+      <div class="col-item"><span class="col-phrase">file a lawsuit</span><span class="col-ar">رفع دعوى قضائية</span></div>
+      <div class="col-item"><span class="col-phrase">render a judgment</span><span class="col-ar">إصدار حكم قضائي</span></div>
+      <div class="col-item"><span class="col-phrase">award compensation</span><span class="col-ar">الحكم بالتعويض</span></div>
+      <div class="col-item"><span class="col-phrase">breach of contract</span><span class="col-ar">إخلال / خرق بنود العقد</span></div>
+      <div class="col-item"><span class="col-phrase">enter into a contract</span><span class="col-ar">إبرام عقد</span></div>
+      <div class="col-item"><span class="col-phrase">terminate an agreement</span><span class="col-ar">إنهاء الاتفاقية</span></div>
+      <div class="col-item"><span class="col-phrase">settle a dispute</span><span class="col-ar">الفصل في نزاع / تسوية خلاف</span></div>
+      <div class="col-item"><span class="col-phrase">exercise jurisdiction</span><span class="col-ar">مباشرة الولاية القضائية</span></div>
+      <div class="col-item"><span class="col-phrase">invoke arbitration</span><span class="col-ar">اللجوء إلى التحكيم</span></div>
+      <div class="col-item"><span class="col-phrase">bear legal responsibility</span><span class="col-ar">تحمّل المسؤولية القانونية</span></div>
+    </div>
+  </div>
+
+  <!-- 7. CLOZE TEST — INTERACTIVE -->
+  <div class="tm-section">
+    <div class="tm-section-title"><i class="ti ti-target" aria-hidden="true"></i> Cloze test — fill in the legal blank</div>
+    <div id="cloze-container"></div>
+  </div>
+
+  <!-- 8. WORD FAMILIES -->
+  <div class="tm-section">
+    <div class="tm-section-title"><i class="ti ti-trees" aria-hidden="true"></i> Word families — one root, many forms</div>
+
+    <div class="wf-block">
+      <div class="wf-root">الجذر: ح-ك-م</div>
+      <div class="wf-row"><span class="wf-form">حَكَمَ</span><span class="wf-meaning">to judge / rule</span></div>
+      <div class="wf-row"><span class="wf-form">حُكْم</span><span class="wf-meaning">judgment / ruling</span></div>
+      <div class="wf-row"><span class="wf-form">حَكَّام</span><span class="wf-meaning">rulers / governors</span></div>
+      <div class="wf-row"><span class="wf-form">مَحكمة</span><span class="wf-meaning">court (place of judging)</span></div>
+      <div class="wf-row"><span class="wf-form">تَحكيم</span><span class="wf-meaning">arbitration (making someone judge)</span></div>
+      <div class="wf-row"><span class="wf-form">إحكام</span><span class="wf-meaning">precision / tightness (firm ruling)</span></div>
+    </div>
+
+    <div class="wf-block">
+      <div class="wf-root">الجذر: ع-و-ض</div>
+      <div class="wf-row"><span class="wf-form">عَوَّضَ</span><span class="wf-meaning">to compensate</span></div>
+      <div class="wf-row"><span class="wf-form">تَعويض</span><span class="wf-meaning">compensation</span></div>
+      <div class="wf-row"><span class="wf-form">عِوَض</span><span class="wf-meaning">in place of / instead of</span></div>
+      <div class="wf-row"><span class="wf-form">مُعوِّض</span><span class="wf-meaning">compensator (legal party paying)</span></div>
+    </div>
+
+    <div class="wf-block">
+      <div class="wf-root">الجذر: ن-ف-ق</div>
+      <div class="wf-row"><span class="wf-form">نَفَقَ</span><span class="wf-meaning">to spend / to pass through</span></div>
+      <div class="wf-row"><span class="wf-form">نَفَقة</span><span class="wf-meaning">maintenance / alimony</span></div>
+      <div class="wf-row"><span class="wf-form">نَفَقات</span><span class="wf-meaning">expenses / expenditures</span></div>
+      <div class="wf-row"><span class="wf-form">إنفاق</span><span class="wf-meaning">spending / disbursement</span></div>
+      <div class="wf-row"><span class="wf-form">نافِذ</span><span class="wf-meaning">enforceable / effective (passes through)</span></div>
+    </div>
+
+    <div class="wf-block">
+      <div class="wf-root">الجذر: و-ل-ي</div>
+      <div class="wf-row"><span class="wf-form">وَلِيَ</span><span class="wf-meaning">to take charge of</span></div>
+      <div class="wf-row"><span class="wf-form">وِلاية</span><span class="wf-meaning">jurisdiction / guardianship / authority</span></div>
+      <div class="wf-row"><span class="wf-form">وَلِيّ</span><span class="wf-meaning">guardian</span></div>
+      <div class="wf-row"><span class="wf-form">تَوَلّى</span><span class="wf-meaning">to assume responsibility</span></div>
+    </div>
+  </div>
+
+</div><!-- end material screen -->
+</div><!-- end .app -->
+
+<script>
+// ══════════════════════════════ VOCABULARY DATA ══════════════════════════════
+const V=[
+  // ─ HOT (exam priority / pic words) ─
+  {en:"Plaintiff",ar:"المدعي",tag:"hot",story:"The PLAIN-tiff = someone plainly, openly complaining in court. They're the one YELLING at the judge. المدعي literally means 'the one who claims'.",anchor:"plain = complaining out loud"},
+  {en:"Defendant",ar:"المدعى عليه",tag:"hot",story:"The de-FEND-ant = the one who has to DEFEND themselves. They're holding up a shield in court. عليه = 'against him' — literally the one the claim is against.",anchor:"defend = protect yourself"},
+  {en:"Judicial Decree",ar:"حكم قضائي",tag:"hot",story:"The JUDGE writes a DECREE — a royal-sounding order. 'I hereby ORDER you to pay!' Imagine a judge slamming a gavel. حكم = ruling, from the root ح-ك-م.",anchor:"judge + decree = حكم قضائي"},
+  {en:"Hereby orders",ar:"تأمر بموجب هذا",tag:"hot",story:"'Hereby' = right HERE, right NOW, officially. The court isn't asking — it's COMMANDING. بموجب هذا = 'by force of THIS paper' — a document with teeth.",anchor:"here + by force = بموجب هذا"},
+  {en:"Compensation",ar:"تعويض",tag:"hot",story:"COMPENsation = to make things even again. Someone broke your window — they COMPENSATE you. تعويض = bringing back the balance. Root: ع-و-ض = to substitute.",anchor:"compensate = make it even again"},
+  {en:"Maintenance / Alimony",ar:"النفقة",tag:"hot",story:"MAINTAIN = keep going. Alimony MAINTAINs the wife's life. النفقة covers food + clothes + house + doctor — everything to keep going. Root نفق = to spend / to pass through.",anchor:"maintain her life = النفقة"},
+  {en:"Sells assigns and transfers",ar:"باع وأسقط وتنازل",tag:"hot",story:"Three soldiers marching together — you can NEVER drop one! Sold (باع) + Assigned (أسقط) + Transferred (تنازل). Drop one = invalid contract. This trio is legally locked.",anchor:"3 soldiers, never drop one"},
+  {en:"All appurtenances",ar:"كافة ملحقات العقار",tag:"hot",story:"'PURR-tenances' = everything that PURRS along with the property. Buy the house → garage, garden, parking all included. كافة = ALL of them. ملحقات = what's attached.",anchor:"purr along = ملحقات"},
+  {en:"Gross misconduct",ar:"سوء سلوك جسيم",tag:"hot",story:"GROSS = disgustingly bad. Misconduct = bad behavior. GROSS misconduct = SO bad you get fired on the SPOT. No warning. Gone. جسيم = grave, weighty.",anchor:"gross = disgustingly bad"},
+  {en:"Breach of confidentiality",ar:"إفشاء / خرق السرية",tag:"hot",story:"BREACH = breaking through a wall. You BROKE through the wall of secrecy. Shared what you weren't supposed to. You're fired. إفشاء comes from فشا = leaked out.",anchor:"breach = break through"},
+  {en:"Effective immediately",ar:"نافذة / سارية فوراً",tag:"hot",story:"EFFECTIVE = working right now. IMMEDIATELY = this second. No two-week notice, no goodbye party. Clean your desk NOW. نافذ = passing through, enforceable.",anchor:"works this very second"},
+  {en:"Jurisdiction",ar:"الولاية القضائية",tag:"hot",story:"The court's TERRITORY to SPEAK and DECIDE. From Latin: juris (law) + diction (speaking). ولاية = guardianship/authority, القضائية = judicial. The court's lawful domain.",anchor:"court's territory to speak"},
+  {en:"Arbitration",ar:"التحكيم",tag:"hot",story:"ARBitration = an ARBiter decides. When courts are too slow/expensive, an ARBitrator is hired. Think: private judge for hire. تحكيم comes from ح-ك-م = to judge.",anchor:"private judge = التحكيم"},
+  {en:"Legislative measures",ar:"تدابير تشريعية",tag:"hot",story:"LEGISLATE = make laws. MEASURES = actions taken. A government TAKES measures = passes laws to ensure something happens. تدابير = steps/arrangements.",anchor:"law-making steps"},
+  {en:"Intellectual property rights",ar:"حقوق الملكية الفكرية",tag:"hot",story:"Your BRAIN created it → it's INTELLECTUAL property. Rights protect your creative work: songs, inventions, logos. فكرية = from فكر = thought/intellect.",anchor:"brain property = ملكية فكرية"},
+  {en:"Power of Attorney",ar:"توكيل رسمي",tag:"hot",story:"You give someone your POWER — they become your legal CLONE. They can sign, sell, buy in your name. توكيل = empowering/delegating. رسمي = official/formal.",anchor:"legal clone = توكيل"},
+  {en:"I the undersigned",ar:"أنا الموقع أدناه",tag:"hot",story:"Classic contract opening. أدناه = below (down). The person signing identifies themselves. 'I, who signs at the bottom of this page.' Fixed formula — memorize it whole.",anchor:"signer at the bottom = أدناه"},
+  {en:"Termination of employment",ar:"إنهاء الخدمة",tag:"hot",story:"TERMINATE = The Terminator. He ends things. إنهاء = making something end. Your employment? TERMINATED. Service? Over. From نهى = to end/prohibit.",anchor:"terminator energy = إنهاء"},
+  {en:"Normal wear and tear",ar:"الاستهلاك الطبيعي",tag:"hot",story:"Living in a flat normally = small scratches, paint fades, door squeaks. That's WEAR AND TEAR. استهلاك = consumption/depletion over time. The tenant is NOT liable for this.",anchor:"normal living damage = not your fault"},
+  {en:"Preamble",ar:"الديباجة",tag:"hot",story:"PRE-amble = what COMES BEFORE you walk in. The preamble opens the contract — names the parties, describes the property, sets the scene. الديباجة is the fancy intro.",anchor:"the fancy opener = الديباجة"},
+  {en:"Found guilty",ar:"ثبتت إدانته",tag:"hot",story:"FOUND = discovered by the process. GUILTY = the bad thing is true. ثبت = to be proven/established. إدانة = guilt/conviction. Literally 'his guilt has been established'.",anchor:"guilt established = ثبتت إدانته"},
+  {en:"Finally settled",ar:"الفصل نهائياً",tag:"hot",story:"FINALLY = no appeals, no do-overs, the game is over. فصل = separation/decision. نهائياً = finally/definitively. Used in arbitration clauses: the award is FINAL.",anchor:"no appeals = الفصل نهائياً"},
+  // ─ WARM (legal terms) ─
+  {en:"Shall (legal)",ar:"يجب / يلتزم",tag:"warm",story:"In legal English, SHALL ≠ future tense! SHALL = MUST. 'The party SHALL pay' = is OBLIGATED to pay. Non-negotiable. يلتزم = binds himself. Never translate shall as سيفعل.",anchor:"shall = must, not will"},
+  {en:"Whereas",ar:"حيث أن / بما أن",tag:"warm",story:"WHEREAS = 'given that / since'. Used in contract recitals. 'Whereas Party A owns X...' sets up the legal context. حيث أن = 'given that this is the case'.",anchor:"given that = حيث أن"},
+  {en:"Indemnify",ar:"يُعوِّض / يُبرئ",tag:"warm",story:"To INDEMNify = to protect from loss. 'A shall indemnify B' = A will cover B's losses. يُعوِّض = to compensate. يُبرئ = to exonerate/free from liability.",anchor:"protect from loss = يعوّض"},
+  {en:"Force majeure",ar:"القوة القاهرة",tag:"warm",story:"Force MAJEURE = superior/greater force (French). Events beyond human control — earthquake, war, pandemic. القوة القاهرة literally means 'the overpowering force'.",anchor:"act of God = القوة القاهرة"},
+  {en:"Liquidated damages",ar:"تعويض اتفاقي / غرامة محددة",tag:"warm",story:"LIQUIDATED = turned into a fixed number. Parties AGREE in advance what damages will be. غرامة محددة = predetermined penalty amount agreed before any breach.",anchor:"pre-agreed penalty amount"},
+  {en:"Subrogation",ar:"الحلول محل الغير",tag:"warm",story:"SUBRO = under + GATE = enter through. One party steps INTO the shoes of another. Insurance subrogation: insurer pays you, then sues the guilty party IN YOUR PLACE.",anchor:"stepping into someone's shoes"},
+  {en:"Severability clause",ar:"شرط قابلية الإنفصال",tag:"warm",story:"SEVER = cut off. If one clause is invalid, SEVER it — the rest of the contract still stands! Like cutting a dead branch off a tree without killing the tree.",anchor:"cut one clause, save the contract"},
+  {en:"Estoppel",ar:"مانع المطالبة / الحجر القانوني",tag:"warm",story:"You said X, they relied on it, now you can't say NOT-X. STOPPED from changing your story. 'You're estopped' = you're legally STOPPED from contradicting yourself.",anchor:"can't contradict yourself now"},
+  // ─ COOL (descriptive vocabulary) ─
+  {en:"Translucent",ar:"شبه شفاف",tag:"cool",story:"TRANS = through. LUC = light (Latin lux). Light goes THROUGH but blurry. Frosted bathroom glass. Semi-transparent jellyfish. Not fully see-through, not fully opaque.",anchor:"blurry light-through = شبه شفاف"},
+  {en:"Jagged",ar:"مسنن / متعرج",tag:"cool",story:"JAGged = like a JAG (sharp point). Imagine broken glass or a mountain peak — all sharp, uneven, dangerous edges. مسنن = toothed/serrated like a saw.",anchor:"sharp broken edges = مسنن"},
+  {en:"Dilapidated",ar:"متهالك",tag:"cool",story:"DILAPidated = falling apart in bits. Imagine things falling off your lap piece by piece. An old building with broken windows, peeling walls, sagging roof.",anchor:"falling apart piece by piece = متهالك"},
+  {en:"Meticulous",ar:"دقيق / متأنٍّ",tag:"cool",story:"METICULOUS comes from Latin 'metus' = fear. Someone so AFRAID of making mistakes, they check everything TWICE. A meticulous translator misses NOTHING.",anchor:"fear of mistakes = دقيق جداً"},
+  {en:"Ambiguous",ar:"غامض / مُبهَم",tag:"cool",story:"AMBI = both. A path going BOTH ways. An ambiguous statement can mean TWO things. غامض = dark/unclear. In legal texts, ambiguity is a DANGER.",anchor:"two meanings = غامض"},
+  {en:"Jurisdiction (territorial)",ar:"نطاق الاختصاص",tag:"cool",story:"The TERRITORY where the court has power. نطاق = scope/range. اختصاص = competence. Different from ولاية — this is about the SUBJECT MATTER the court can handle.",anchor:"what the court can handle"},
+];
+
+// ══════════════════════════════ NAVIGATION ══════════════════════════════
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.pn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+id).classList.add('on');
+  document.querySelectorAll('.pn').forEach(b=>{
+    if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+id+"'")) b.classList.add('on');
+  });
+}
+
+// ══════════════════════════════ STORY ══════════════════════════════
+(function(){
+  const grid=document.getElementById('story-grid');
+  const colors=['#EEEDFE','#E1F5EE','#FAECE7','#FAEEDA'];
+  const bcolors=['#534AB7','#0F6E56','#993C1D','#854F0B'];
+  grid.innerHTML=V.map((v,i)=>{
+    const col=colors[i%colors.length],bc=bcolors[i%bcolors.length];
+    const icon=v.tag==='hot'?'🔴':v.tag==='warm'?'⚖️':'🌿';
+    return `<div class="story-card" onclick="this.classList.toggle('open')">
+      <div class="sc-top">
+        <div class="sc-icon" style="background:${col};color:${bc};font-size:16px">${icon}</div>
+        <div>
+          ${v.tag==='hot'?'<span class="hot-tag">Exam Priority</span> ':''}
+          <div class="sc-word">${v.en}</div>
+          <div class="sc-ar">${v.ar}</div>
+        </div>
+        <i class="ti ti-chevron-down" style="margin-left:auto;color:var(--color-text-secondary)" aria-hidden="true"></i>
+      </div>
+      <div class="sc-story">
+        <p class="story-text">${v.story}</p>
+        <span class="anchor-badge">⚓ ${v.anchor}</span>
+      </div>
+    </div>`;
+  }).join('');
+})();
+
+// ══════════════════════════════ MATCH GAME ══════════════════════════════
+let selCard=null,selType=null,selWord=null;
+let mCorrect=0,mWrong=0,mPairs=0;
+let currentMatchMode='hot';
+function setMatchMode(mode,btn){
+  currentMatchMode=mode;
+  document.querySelectorAll('.mm-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  buildMatch(mode);
+}
+function buildMatch(mode){
+  mCorrect=0;mWrong=0;
+  document.getElementById('m-correct').textContent='0';
+  document.getElementById('m-wrong').textContent='0';
+  selCard=null;selType=null;selWord=null;
+  const pool=mode==='all'?[...V]:V.filter(v=>v.tag===mode);
+  const picked=shuffle([...pool]).slice(0,8);
+  mPairs=picked.length;
+  document.getElementById('m-left').textContent=mPairs;
+  const enItems=shuffle(picked.map(v=>({w:v.en,key:v.en,type:'en'})));
+  const arItems=shuffle(picked.map(v=>({w:v.ar,key:v.en,type:'ar'})));
+  const allCards=shuffle([...enItems,...arItems]);
+  const grid=document.getElementById('match-grid');
+  grid.innerHTML=allCards.map(c=>`<div class="match-card ${c.type==='ar'?'ar':''}" data-key="${c.key}" data-type="${c.type}" onclick="matchClick(this)">${c.w}</div>`).join('');
+}
+function matchClick(el){
+  if(el.classList.contains('ok')) return;
+  if(selCard===el){el.classList.remove('sel');selCard=null;return;}
+  if(!selCard){selCard=el;selType=el.dataset.type;selWord=el.dataset.key;el.classList.add('sel');return;}
+  if(selType===el.dataset.type){
+    selCard.classList.remove('sel');selCard=el;selType=el.dataset.type;selWord=el.dataset.key;
+    document.querySelectorAll('.match-card.sel').forEach(c=>c.classList.remove('sel'));
+    el.classList.add('sel');return;
+  }
+  if(selWord===el.dataset.key){
+    selCard.classList.remove('sel');selCard.classList.add('ok');el.classList.add('ok');
+    mCorrect++;
+    document.getElementById('m-correct').textContent=mCorrect;
+    document.getElementById('m-left').textContent=mPairs-mCorrect;
+  } else {
+    selCard.classList.add('bad');el.classList.add('bad');
+    mWrong++;document.getElementById('m-wrong').textContent=mWrong;
+    setTimeout(()=>{selCard.classList.remove('bad','sel');el.classList.remove('bad');},600);
+  }
+  selCard=null;selType=null;selWord=null;
+}
+buildMatch('hot');
+
+// ══════════════════════════════ BOSS BATTLE — FULL SYSTEM ══════════════════════════════
+let bossHP=10, playerHP=5, bossTimer=null, bossDeck=[], bossIdx=0, bossAnswered=false;
+let bossCombo=0, bossScore=0, bossXP=0, bossLevel=1, bossMaxLevel=3;
+let bossMode='hot', bossTimerStart=null;
+let bossStartTime=null;
+let BOSS_TIME=8000; // milliseconds, changes per level/mode
+
+const BOSS_LEVELS=[
+  {name:"👾 THE ROOKIE",hp:8,time:8000,intro:"A weak foe. But don't get cocky."},
+  {name:"🔥 THE VETERAN",hp:12,time:6500,intro:"Faster questions. Stay sharp."},
+  {name:"💀 THE OVERLORD",hp:15,time:5000,intro:"The final boss. No mercy."},
+];
+
+function startBoss(mode){
+  bossMode=mode;
+  if(mode==='elite') BOSS_TIME=5000; else BOSS_TIME=8000;
+  document.getElementById('boss-start').style.display='none';
+  document.getElementById('boss-game').style.display='block';
+  document.getElementById('boss-end').style.display='none';
+  document.getElementById('boss-level-end').style.display='none';
+  bossLevel=1; bossCombo=0; bossScore=0; bossXP=0; playerHP=5;
+  _initBossLevel();
+}
+
+function _initBossLevel(){
+  const lv=BOSS_LEVELS[bossLevel-1];
+  bossHP=lv.hp;
+  if(bossMode==='elite') BOSS_TIME=5000;
+  else BOSS_TIME=lv.time;
+  bossIdx=0;
+  const pool=bossMode==='hot'||bossMode==='elite'?V.filter(v=>v.tag==='hot'):bossMode==='warm'?V.filter(v=>v.tag==='warm'):[...V];
+  bossDeck=shuffle([...pool]);
+  document.getElementById('boss-face').textContent='👾';
+  document.getElementById('boss-name').textContent=lv.name;
+  document.getElementById('boss-level-badge').textContent='LEVEL '+bossLevel+' / '+bossMaxLevel;
+  updateBossHUD();
+  bossQuestion();
+}
+
+function updateBossHUD(){
+  const lv=BOSS_LEVELS[bossLevel-1];
+  const maxHP=lv.hp;
+  document.getElementById('boss-hp').style.width=(Math.max(0,bossHP)/maxHP*100)+'%';
+  document.getElementById('boss-hp-label').textContent=Math.max(0,bossHP)+' / '+maxHP;
+  document.getElementById('player-hp').style.width=(playerHP/5*100)+'%';
+  document.getElementById('player-hp-label').textContent=playerHP+'/5';
+  document.getElementById('score-display').textContent='Score: '+bossScore;
+  const xpPct=Math.min(100,bossXP);
+  document.getElementById('xp-fill').style.width=xpPct+'%';
+  document.getElementById('xp-label-val').textContent=bossXP+' / 100';
+  // combo display
+  const combEl=document.getElementById('combo-display');
+  if(bossCombo>=3){
+    combEl.classList.remove('hidden');
+    combEl.textContent='🔥 COMBO x'+(bossCombo>=5?3:2);
+    combEl.classList.add('combo-pop');
+    setTimeout(()=>combEl.classList.remove('combo-pop'),400);
+  } else {
+    combEl.classList.add('hidden');
+  }
+  // boss face state
+  const faceStates=['👾','😤','🤕','😵','💀'];
+  const hpFrac=bossHP/maxHP;
+  const faceIdx=Math.min(4,Math.floor((1-hpFrac)*5));
+  document.getElementById('boss-face').textContent=faceStates[faceIdx];
+}
+
+function bossQuestion(){
+  if(bossHP<=0){_bossLevelWin();return;}
+  if(playerHP<=0){bossEnd(false);return;}
+  bossAnswered=false;
+  document.getElementById('boss-msg').textContent='';
+  document.getElementById('boss-msg').className='boss-msg';
+  if(bossIdx>=bossDeck.length) bossIdx=0;
+  const v=bossDeck[bossIdx++];
+  const correct=v.en;
+  // 70% chance: show Arabic → pick English; 30%: show English → pick Arabic
+  const isAR=Math.random()>0.3;
+  const wrongs=shuffle(bossDeck.filter(x=>x.en!==correct)).slice(0,3);
+  if(isAR){
+    const opts=shuffle([correct,...wrongs.map(x=>x.en)]);
+    document.getElementById('boss-q').innerHTML=`<span style="font-size:12px;color:var(--color-text-secondary)">Translate to English:</span><span class="battle-ar">${v.ar}</span>`;
+    document.getElementById('boss-opts').innerHTML=opts.map(a=>`<button class="bopt" onclick="bossAnswer(this,${JSON.stringify(a)},${JSON.stringify(correct)})">${a}</button>`).join('');
+    startBossTimer(correct);
+  } else {
+    const arCorrect=v.ar;
+    const arOpts=shuffle([arCorrect,...wrongs.map(x=>x.ar)]);
+    document.getElementById('boss-q').innerHTML=`<span style="font-size:12px;color:var(--color-text-secondary)">Give the Arabic for:</span><strong style="display:block;font-size:16px;margin-top:4px">${v.en}</strong>`;
+    document.getElementById('boss-opts').innerHTML=arOpts.map(a=>`<button class="bopt" style="direction:rtl" onclick="bossAnswer(this,${JSON.stringify(a)},${JSON.stringify(arCorrect)})">${a}</button>`).join('');
+    startBossTimer(arCorrect);
+  }
+  // show streak badge
+  const badge=document.getElementById('streak-badge');
+  if(bossCombo>=3){badge.textContent='🔥 '+bossCombo+' streak!';badge.style.display='block';}
+  else badge.style.display='none';
+}
+
+function startBossTimer(correct){
+  clearInterval(bossTimer);
+  bossTimerStart=Date.now();
+  bossStartTime=Date.now();
+  bossTimer=setInterval(()=>{
+    const elapsed=Date.now()-bossTimerStart;
+    const pct=Math.max(0,1-elapsed/BOSS_TIME);
+    document.getElementById('timer-fill').style.width=(pct*100)+'%';
+    // color change
+    const tf=document.getElementById('timer-fill');
+    if(pct<0.3) tf.style.background='linear-gradient(90deg,#E24B4A,#ff6b6b)';
+    else if(pct<0.6) tf.style.background='linear-gradient(90deg,#BA7517,#F5C842)';
+    else tf.style.background='linear-gradient(90deg,#7F77DD,#D4537E)';
+    if(elapsed>=BOSS_TIME&&!bossAnswered){
+      clearInterval(bossTimer);bossAnswered=true;
+      bossCombo=0;playerHP--;updateBossHUD();
+      // flash player hp
+      const phf=document.getElementById('player-hp');
+      phf.classList.add('player-hit-anim');
+      setTimeout(()=>phf.classList.remove('player-hit-anim'),400);
+      document.getElementById('boss-msg').textContent='⏰ Too slow! The answer was: '+correct;
+      document.getElementById('boss-msg').className='boss-msg bad-msg';
+      document.querySelectorAll('.bopt').forEach(b=>{
+        b.disabled=true;
+        if(b.textContent===correct||b.textContent.trim()===correct.trim())b.classList.add('ok');
+      });
+      setTimeout(()=>{
+        document.getElementById('boss-face').style.transform='scale(1)';
+        if(playerHP>0)bossQuestion();else bossEnd(false);
+      },1800);
+    }
+  },50);
+}
+
+function bossAnswer(btn,chosen,correct){
+  if(bossAnswered)return;
+  bossAnswered=true;clearInterval(bossTimer);
+  document.querySelectorAll('.bopt').forEach(b=>b.disabled=true);
+  const elapsed=Date.now()-bossStartTime;
+  const speedBonus=elapsed<3000;
+  if(chosen===correct){
+    btn.classList.add('ok');
+    bossCombo++;
+    const dmg=1+(bossCombo>=3?1:0)+(speedBonus?1:0);
+    bossHP-=dmg;
+    bossXP=Math.min(100,bossXP+10+(bossCombo>=3?5:0));
+    bossScore+=100+(bossCombo>=3?50:0)+(speedBonus?30:0);
+    updateBossHUD();
+    // boss hit animation
+    const face=document.getElementById('boss-face');
+    face.classList.add('boss-hit-anim');
+    setTimeout(()=>face.classList.remove('boss-hit-anim'),400);
+    let msg='✅ Hit!';
+    if(dmg>=3)msg='✅ CRITICAL HIT! +'+dmg+' damage!';
+    else if(bossCombo>=3)msg='✅ COMBO HIT! +2 damage!';
+    else if(speedBonus)msg='✅ Speed bonus! +2 damage!';
+    document.getElementById('boss-msg').textContent=msg;
+    document.getElementById('boss-msg').className='boss-msg ok-msg';
+  } else {
+    btn.classList.add('bad');
+    document.querySelectorAll('.bopt').forEach(b=>{
+      if(b.textContent===correct||b.textContent.trim()===correct.trim()) b.classList.add('ok');
+    });
+    bossCombo=0;playerHP--;updateBossHUD();
+    const phf=document.getElementById('player-hp');
+    phf.classList.add('player-hit-anim');
+    setTimeout(()=>phf.classList.remove('player-hit-anim'),400);
+    document.getElementById('boss-msg').textContent='❌ Wrong! Correct: '+correct;
+    document.getElementById('boss-msg').className='boss-msg bad-msg';
+  }
+  setTimeout(()=>{
+    if(bossHP<=0) _bossLevelWin();
+    else if(playerHP<=0) bossEnd(false);
+    else bossQuestion();
+  },1800);
+}
+
+function _bossLevelWin(){
+  clearInterval(bossTimer);
+  if(bossLevel>=bossMaxLevel){bossEnd(true);return;}
+  document.getElementById('boss-level-end').style.display='block';
+  document.getElementById('boss-game').style.display='none';
+  const lv=BOSS_LEVELS[bossLevel-1];
+  document.getElementById('lvl-emoji').textContent=['🌟','🔥','⚡'][bossLevel-1]||'🌟';
+  document.getElementById('lvl-title').textContent='Level '+bossLevel+' Complete!';
+  document.getElementById('lvl-msg').textContent=bossLevel<bossMaxLevel?'Score: '+bossScore+' | HP: '+playerHP+'/5 | Next: '+BOSS_LEVELS[bossLevel].name:'Final boss unlocked!';
+  document.getElementById('lvl-next-btn').textContent='Fight Level '+(bossLevel+1)+' ⚔️';
+}
+
+function nextBossLevel(){
+  bossLevel++;
+  document.getElementById('boss-level-end').style.display='none';
+  document.getElementById('boss-game').style.display='block';
+  _initBossLevel();
+}
+
+function bossEnd(won){
+  clearInterval(bossTimer);
+  document.getElementById('boss-game').style.display='none';
+  document.getElementById('boss-level-end').style.display='none';
+  document.getElementById('boss-end').style.display='block';
+  document.getElementById('end-emoji').textContent=won?'🏆':'💪';
+  document.getElementById('end-title').textContent=won?'VICTORY! You defeated the boss!':'Boss wins this round...';
+  document.getElementById('end-msg').textContent=won?'Incredible! You answered fast, built combos, and conquered all levels. You are READY.':'Good fight! Review the missed words and try again. Each round builds real memory.';
+  const accuracy=bossScore>0?Math.min(100,Math.round(bossScore/((bossIdx||1)*100)*100))+'%':'—';
+  document.getElementById('end-stats-row').innerHTML=`
+    <div class="end-stat"><div class="end-stat-n">${bossScore}</div><div class="end-stat-l">Score</div></div>
+    <div class="end-stat"><div class="end-stat-n">${bossLevel}</div><div class="end-stat-l">Level reached</div></div>
+    <div class="end-stat"><div class="end-stat-n">${playerHP}/5</div><div class="end-stat-l">HP left</div></div>
+    <div class="end-stat"><div class="end-stat-n">${bossXP}</div><div class="end-stat-l">XP earned</div></div>
+  `;
+}
+
+function resetBoss(){
+  document.getElementById('boss-start').style.display='block';
+  document.getElementById('boss-game').style.display='none';
+  document.getElementById('boss-end').style.display='none';
+  document.getElementById('boss-level-end').style.display='none';
+}
+
+// ══════════════════════════════ RAPID FIRE ══════════════════════════════
+let rfDeck=[],rfIdx=0,rfScore=0,rfMissed=[],rfCurrentMode='hot',rfAnswered=false;
+function startRapid(mode,btn){
+  rfCurrentMode=mode;
+  document.querySelectorAll('.mm-btn').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  const pool=mode==='hot'?V.filter(v=>v.tag==='hot'):[...V];
+  rfDeck=shuffle([...pool]).slice(0,10);
+  rfIdx=0;rfScore=0;rfMissed=[];
+  document.getElementById('rf-end').style.display='none';
+  renderDots();rfNext();
+}
+function renderDots(){
+  document.getElementById('rf-dots').innerHTML=rfDeck.map((_,i)=>`<div class="dot" id="dot-${i}"></div>`).join('');
+}
+function rfNext(){
+  rfAnswered=false;
+  document.getElementById('rf-result').className='rf-result';
+  document.getElementById('rf-input').value='';
+  document.getElementById('rf-input').focus();
+  if(rfIdx>=rfDeck.length){rfFinish();return;}
+  document.getElementById('rf-q').textContent=rfDeck[rfIdx].ar;
+}
+function rfKey(e){if(e.key==='Enter')rfCheck();}
+function rfCheck(){
+  if(rfAnswered)return;
+  const input=document.getElementById('rf-input').value.trim().toLowerCase();
+  const correct=rfDeck[rfIdx].en.toLowerCase();
+  const res=document.getElementById('rf-result');
+  rfAnswered=true;
+  const dot=document.getElementById('dot-'+rfIdx);
+  if(input===correct||(correct.includes(input)&&input.length>3)){
+    rfScore++;
+    res.className='rf-result ok';
+    res.textContent='✅ Correct! '+rfDeck[rfIdx].en;
+    if(dot)dot.className='dot done-ok';
+  } else {
+    rfMissed.push(rfDeck[rfIdx]);
+    res.className='rf-result bad';
+    res.textContent='❌ Answer: '+rfDeck[rfIdx].en+' | Arabic: '+rfDeck[rfIdx].ar;
+    if(dot)dot.className='dot done-bad';
+  }
+  rfIdx++;
+  setTimeout(rfNext,1600);
+}
+function rfSkip(){
+  rfMissed.push(rfDeck[rfIdx]);
+  const dot=document.getElementById('dot-'+rfIdx);
+  if(dot)dot.className='dot done-bad';
+  rfIdx++;rfNext();
+}
+function rfFinish(){
+  document.getElementById('rf-q').textContent='—';
+  document.getElementById('rf-end').style.display='block';
+  const pct=Math.round(rfScore/rfDeck.length*100);
+  const emojis=['😤','💪','🎉','🌟'];
+  document.getElementById('rf-end-emoji').textContent=emojis[Math.min(Math.floor(pct/26),3)];
+  document.getElementById('rf-end-title').textContent=rfScore+' / '+rfDeck.length+' correct ('+pct+'%)';
+  document.getElementById('rf-end-msg').textContent=pct>=80?'Excellent recall! You really know these words.':pct>=60?'Good! Review the ones below and try again.':'Keep going — each round builds real memory.';
+  if(rfMissed.length){
+    document.getElementById('rf-missed-list').innerHTML='<div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">Review these:</div>'+
+    rfMissed.map(v=>`<div style="display:flex;gap:8px;align-items:center;margin-bottom:5px"><span class="map-en">${v.en}</span><span style="color:var(--color-text-secondary);font-size:12px">=</span><span class="map-ar">${v.ar}</span></div>`).join('');
+  }
+}
+
+// ══════════════════════════════ SENTENCE BUILDER ══════════════════════════════
+const SB_DATA=[
+  {
+    id:'sb1',
+    source:'المحكمة تأمر بموجب هذا المدعى عليه بدفع التعويض.',
+    answer:['The court','hereby orders','the defendant','to pay','compensation'],
+    distractors:['the plaintiff','hereby grants','to claim','the judge']
+  },
+  {
+    id:'sb2',
+    source:'أنا الموقع أدناه أُقرّ بصحة هذا التوكيل الرسمي.',
+    answer:['I','the undersigned','hereby acknowledge','the validity','of this Power of Attorney'],
+    distractors:['the defendant','hereby reject','the plaintiff','all rights']
+  },
+  {
+    id:'sb3',
+    source:'تستحق الزوجة النفقة الشاملة للغذاء والكسوة والمسكن.',
+    answer:['The wife','is entitled to','maintenance','including food','clothing and housing'],
+    distractors:['The defendant','compensation','is liable for','hereby orders']
+  },
+];
+(function buildSentenceBuilders(){
+  const container=document.getElementById('sb-container');
+  SB_DATA.forEach(sb=>{
+    const allTokens=shuffle([...sb.answer,...sb.distractors]);
+    let placed=[];
+    const div=document.createElement('div');
+    div.className='sb-wrap';
+    div.innerHTML=`
+      <div class="sb-source">${sb.source}</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:6px">Select tokens in order to build the English translation:</div>
+      <div class="sb-tokens" id="tokens-${sb.id}">${allTokens.map(t=>`<div class="sb-token" data-word="${t}" onclick="sbClick('${sb.id}',this)">${t}</div>`).join('')}</div>
+      <div class="sb-drop-area" id="drop-${sb.id}"></div>
+      <div style="display:flex;gap:6px">
+        <button class="big-btn" style="flex:1;font-size:12px" onclick="sbCheck('${sb.id}',${JSON.stringify(sb.answer)})">Check ✓</button>
+        <button class="big-btn" style="flex:1;font-size:12px" onclick="sbReset('${sb.id}',${JSON.stringify(allTokens)})">Reset ↺</button>
+      </div>
+      <div class="sb-result" id="sbr-${sb.id}"></div>`;
+    container.appendChild(div);
+  });
+})();
+
+function sbClick(id,el){
+  if(el.classList.contains('used')) return;
+  el.classList.add('used');
+  const word=el.dataset.word;
+  const drop=document.getElementById('drop-'+id);
+  const placed=document.createElement('div');
+  placed.className='sb-placed';
+  placed.innerHTML=`${word}<span class="rm" onclick="sbRemove('${id}','${word}',this.parentElement)">×</span>`;
+  drop.appendChild(placed);
+}
+function sbRemove(id,word,el){
+  el.remove();
+  document.querySelectorAll(`#tokens-${id} .sb-token`).forEach(t=>{
+    if(t.dataset.word===word&&t.classList.contains('used')){t.classList.remove('used');return;}
+  });
+}
+function sbCheck(id,answer){
+  const drop=document.getElementById('drop-'+id);
+  const placed=[...drop.querySelectorAll('.sb-placed')].map(el=>{
+    return el.childNodes[0].textContent.trim();
+  });
+  const res=document.getElementById('sbr-'+id);
+  const correct=JSON.stringify(placed)===JSON.stringify(answer);
+  if(correct){
+    res.className='sb-result ok';
+    res.textContent='✅ Perfect! That\'s the correct translation.';
+  } else {
+    res.className='sb-result bad';
+    res.textContent='❌ Not quite. Correct: '+answer.join(' | ');
+  }
+}
+function sbReset(id,tokens){
+  document.getElementById('drop-'+id).innerHTML='';
+  document.getElementById('sbr-'+id).className='sb-result';
+  document.querySelectorAll(`#tokens-${id} .sb-token`).forEach(t=>t.classList.remove('used','placed'));
+}
+
+// ══════════════════════════════ CLOZE TEST ══════════════════════════════
+const CLOZE_DATA=[
+  {
+    id:'c1',
+    before:'تأمر المحكمة بموجب هذا المدعى عليه بدفع',
+    blank:'تعويض',
+    after:'عن الضرر النفسي.',
+    opts:['نفقة','توكيل','تعويض','إنهاء'],
+    correct:'تعويض',
+    note:'تعويض = compensation. Not نفقة (maintenance) — that is for the wife in personal status law.'
+  },
+  {
+    id:'c2',
+    before:'أنا',
+    blank:'الموقع أدناه',
+    after:'أُقرّ بصحة هذا العقد.',
+    opts:['المدعي','الموقع أدناه','البائع','المدعى عليه'],
+    correct:'الموقع أدناه',
+    note:'الموقع أدناه = "I the undersigned" — fixed formula that opens legal declarations.'
+  },
+  {
+    id:'c3',
+    before:'يُنهى عقد الموظف',
+    blank:'بأثر فوري',
+    after:'عند ثبوت الإخلال الجسيم.',
+    opts:['بعد شهر','بأثر فوري','وفقاً للعرف','دون سبب'],
+    correct:'بأثر فوري',
+    note:'بأثر فوري = effective immediately. بعد شهر = after a month (wrong for gross misconduct termination).'
+  },
+  {
+    id:'c4',
+    before:'تستحق الزوجة',
+    blank:'النفقة',
+    after:'من زوجها وفق القدر المعروف.',
+    opts:['التعويض','الأجر','النفقة','الجائزة'],
+    correct:'النفقة',
+    note:'النفقة = maintenance (food, clothing, shelter, medical). Not تعويض — that is court-ordered compensation.'
+  },
+  {
+    id:'c5',
+    before:'يُحال أي نزاع ناشئ عن هذا العقد إلى',
+    blank:'التحكيم',
+    after:'وفق قواعد مركز القاهرة الإقليمي.',
+    opts:['المحكمة','الوساطة','التحكيم','الإفلاس'],
+    correct:'التحكيم',
+    note:'التحكيم = arbitration. A private resolution mechanism, NOT the regular court (المحكمة).'
+  },
+];
+(function buildCloze(){
+  const container=document.getElementById('cloze-container');
+  CLOZE_DATA.forEach(c=>{
+    const div=document.createElement('div');
+    div.className='cloze-card';
+    div.innerHTML=`
+      <div class="cloze-sentence" id="cs-${c.id}">
+        ${c.before} <span class="cloze-blank" id="cb-${c.id}">_______</span> ${c.after}
+      </div>
+      <div class="cloze-opts-row">
+        ${c.opts.map(o=>`<button class="cloze-opt" onclick="clozeAnswer('${c.id}','${o}','${c.correct}',this)">${o}</button>`).join('')}
+      </div>
+      <div class="cloze-msg" id="cm-${c.id}"></div>`;
+    container.appendChild(div);
+  });
+})();
+function clozeAnswer(id,chosen,correct,btn){
+  const allBtns=btn.parentElement.querySelectorAll('.cloze-opt');
+  allBtns.forEach(b=>b.disabled=true);
+  const msg=document.getElementById('cm-'+id);
+  const blank=document.getElementById('cb-'+id);
+  if(chosen===correct){
+    btn.classList.add('ok');
+    blank.textContent=correct;
+    blank.style.color='#085041';
+    msg.className='cloze-msg ok';
+    const note=CLOZE_DATA.find(c=>c.id===id).note;
+    msg.textContent='✅ Correct! '+note;
+  } else {
+    btn.classList.add('bad');
+    allBtns.forEach(b=>{if(b.textContent===correct)b.classList.add('ok');});
+    msg.className='cloze-msg bad';
+    msg.textContent='❌ The correct answer is: '+correct;
+  }
+}
+
+function shuffle(a){return a.sort(()=>Math.random()-0.5);}
+startRapid('hot',document.getElementById('rf-mode-hot'));
+</script>
